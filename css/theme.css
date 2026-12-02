@@ -1,0 +1,205 @@
+:root {
+  color-scheme: light;
+  --navy: #101d31;
+  --teal: #08736a;
+  --mint: #69e2b7;
+  --ink: #17283b;
+  --muted: #4b5d70;
+  --line: #dbe5ed;
+  --canvas: #f3f7fa;
+  --surface: #fff;
+  --callout: #e9f5f3;
+  --callout-line: #cce5e2;
+  --shadow: 0 4px 15px #132a4010;
+  --focus: #138f86;
+  --accent-rgb: 8, 115, 106;
+  --site-font: Inter, system-ui, sans-serif;
+  --hero-background:
+    radial-gradient(ellipse at 82% -20%, #247668, transparent 65%),
+    linear-gradient(115deg, #122237 0%, #153845 64%, #184a4e 100%);
+  scroll-padding-top: 1.5rem;
+}
+
+:root[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --navy: #0c1728;
+  --teal: #81e0cb;
+  --ink: #eff6fc;
+  --muted: #b3c1d2;
+  --line: #34475e;
+  --canvas: #0e1827;
+  --surface: #162438;
+  --callout: #163437;
+  --callout-line: #31585c;
+  --shadow: 0 4px 15px #0003;
+  --focus: #8ef0d9;
+  --accent-rgb: 129, 224, 203;
+  --hero-background:
+    radial-gradient(ellipse at 82% -20%, #225b58, transparent 65%),
+    linear-gradient(115deg, #111f33 0%, #153241 64%, #193e43 100%);
+}
+
+html,
+body {
+  min-width: 0;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--site-font);
+}
+
+body {
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--surface);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
+  --bs-primary-rgb: var(--accent-rgb);
+  --bs-link-color-rgb: var(--accent-rgb);
+  --bs-link-hover-color-rgb: var(--accent-rgb);
+  line-height: 1.6;
+}
+
+a { color: var(--teal); }
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.help-width {
+  width: min(75rem, calc(100% - 4rem));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  z-index: 2;
+  transform: translateY(-120%);
+  padding: .65rem 1rem;
+  background: var(--surface);
+  color: var(--teal);
+}
+
+.skip-link:focus { transform: none; }
+
+.help-header {
+  color: #eef5fb;
+  background: var(--navy);
+  border-bottom: 1px solid #23354a;
+}
+
+.header-content {
+  min-height: 4.6rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.help-brand { justify-self: start; }
+
+.help-brand img {
+  display: block;
+  width: auto;
+  height: 2.65rem;
+  max-width: 100%;
+}
+
+.help-nav,
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.help-nav {
+  justify-content: center;
+  gap: .5rem 1.55rem;
+}
+
+.header-actions {
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+.help-nav a,
+.header-portal,
+.theme-toggle {
+  color: inherit;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.help-nav a:hover,
+.help-nav a[aria-current="page"] { color: var(--mint); }
+
+.header-portal,
+.theme-toggle {
+  line-height: 1.45;
+  padding: .55rem .75rem;
+  border: 1px solid #618273;
+  border-radius: .65rem;
+  color: #b5ffdc;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  background: transparent;
+  border-color: #687d93;
+  color: #eef5fb;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] { display: none; }
+
+.header-portal:hover,
+.theme-toggle:hover { background: #213c42; }
+
+.help-header :focus-visible,
+.help-hero :focus-visible,
+.page-hero :focus-visible { outline-color: #b5ffdc; }
+
+.help-footer {
+  padding-block: 1.3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.help-footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1.5rem;
+}
+
+.help-footer p { margin: 0; }
+.help-footer a { text-underline-offset: .2em; }
+
+@media (max-width: 58rem) {
+  .help-width { width: calc(100% - 2rem); }
+
+  .header-content {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem 1rem;
+    padding-block: .7rem;
+  }
+
+  .help-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .header-actions { grid-column: 2; grid-row: 1; }
+}
+
+@media (max-width: 22rem) {
+  .help-brand img { height: 2rem; }
+  .header-portal, .theme-toggle { padding-inline: .45rem; }
+}
