@@ -1,106 +1,6 @@
-:root {
-  color-scheme: light;
-  --navy: #101d31;
-  --teal: #08736a;
-  --mint: #69e2b7;
-  --ink: #17283b;
-  --muted: #4b5d70;
-  --line: #dbe5ed;
-  font-family: Inter, system-ui, sans-serif;
-  color: var(--ink);
-  background: #f3f7fa;
-  scroll-padding-top: 1.5rem;
-}
-
 * { box-sizing: border-box; }
 
-body {
-  min-width: 0;
-  margin: 0;
-  line-height: 1.55;
-}
-
-a { color: var(--teal); }
-
-a:focus-visible {
-  outline: 3px solid #138f86;
-  outline-offset: 4px;
-}
-
-.help-header a:focus-visible,
-.help-hero a:focus-visible {
-  outline-color: #b5ffdc;
-}
-
 h1, h2, h3, p { margin: 0; }
-
-.help-width {
-  width: min(75rem, calc(100% - 4rem));
-  margin-inline: auto;
-}
-
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: 1rem;
-  z-index: 1;
-  transform: translateY(-120%);
-  padding: .65rem 1rem;
-  background: white;
-}
-
-.skip-link:focus { transform: none; }
-
-.help-header {
-  color: #eef5fb;
-  background: var(--navy);
-  border-bottom: 1px solid #23354a;
-}
-
-.header-content {
-  min-height: 4.6rem;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.help-brand { justify-self: start; }
-
-.help-brand img {
-  display: block;
-  width: auto;
-  height: 2.65rem;
-  max-width: 100%;
-}
-
-.help-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem 1.65rem;
-}
-
-.help-nav a,
-.header-portal {
-  color: inherit;
-  text-decoration: none;
-  font-size: .875rem;
-  font-weight: 650;
-}
-
-.help-nav a:hover { color: var(--mint); }
-
-.header-portal {
-  justify-self: end;
-  padding: .55rem .85rem;
-  border: 1px solid #618273;
-  border-radius: .65rem;
-  color: #b5ffdc;
-}
-
-.header-portal:hover { background: #213c42; }
 
 .help-hero {
   position: relative;
@@ -113,9 +13,7 @@ h1, h2, h3, p { margin: 0; }
   margin-top: 2.25rem;
   padding: clamp(2rem, 4.6vw, 4rem);
   border-radius: 1.5rem;
-  background:
-    radial-gradient(ellipse at 82% -20%, #247668, transparent 65%),
-    linear-gradient(115deg, #122237 0%, #153845 64%, #184a4e 100%);
+  background: var(--hero-background);
   box-shadow: 0 16px 35px #0e233820;
   color: #f4fbff;
 }
@@ -235,10 +133,10 @@ h1, h2, h3, p { margin: 0; }
   flex-direction: column;
   align-items: flex-start;
   padding: 1.25rem;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1rem;
-  box-shadow: 0 4px 15px #132a4010;
+  box-shadow: var(--shadow);
 }
 
 .role-card::before {
@@ -276,10 +174,9 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .role-links a { text-underline-offset: .2em; }
-.role-links a:hover { color: #064a44; }
+.role-links a:hover { text-decoration-thickness: .13em; }
 
-.help-support,
-.help-footer > div {
+.help-support {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -290,42 +187,21 @@ h1, h2, h3, p { margin: 0; }
 .help-support {
   margin-bottom: 2.5rem;
   padding: 1.15rem 1.35rem;
-  border: 1px solid #cce5e2;
+  border: 1px solid var(--callout-line);
   border-radius: 1rem;
-  background: #e9f5f3;
+  background: var(--callout);
 }
 
 .help-support h2 { font-size: 1.2rem; }
 .help-support p { margin-top: .25rem; color: var(--muted); }
 .help-support a { font-weight: 700; text-underline-offset: .2em; }
 
-.help-footer {
-  padding-block: 1.3rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: .875rem;
-}
-
 @media (max-width: 52rem) {
-  .help-width { width: calc(100% - 2rem); }
   .hero-break { display: none; }
   .role-card { padding: 1rem; }
 }
 
 @media (max-width: 43rem) {
-  .header-content {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .5rem 1rem;
-    padding-block: .75rem;
-  }
-
-  .help-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-start;
-  }
-
-  .header-portal { grid-column: 2; grid-row: 1; }
   .help-hero { grid-template-columns: 1fr; margin-top: 1.25rem; }
   .hero-watermark { top: 0; width: 75%; }
   .role-grid { grid-template-columns: 1fr; }
@@ -334,5 +210,4 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 25rem) {
   .help-hero { padding: 1.45rem; }
   .quick-links { padding-inline: 1rem; }
-  .header-portal { padding-inline: .55rem; }
 }
