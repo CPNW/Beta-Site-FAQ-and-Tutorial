@@ -1,20 +1,22 @@
 body {
   font-family: "Open Sans", "Helvetica Neue", Arial, sans-serif;
-  background-color: #e3e3e3;
+  background-color: #f3f7fa;
+  --bs-primary-rgb: 8, 115, 106;
   color: #212529;
   line-height: 1.6;
   min-height: 100vh;
 }
 
 main .container {
-  background-color: rgba(159, 186, 76, 0.94);
+  background: radial-gradient(ellipse at 12% 0%, #e2f6f2, transparent 55%), #f9fcfe;
+  border: 1px solid #dbe5ed;
   border-radius: 1rem;
   padding: clamp(2rem, 4vw, 3rem);
   box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.15);
 }
 
 .navbar {
-  background-color: #9fba4c !important;
+  background-color: #101d31 !important;
 }
 
 .navbar .nav-link {
@@ -42,13 +44,13 @@ main .container {
 }
 
 .site-footer {
-  background: #0f172a;
+  background: #101d31;
   color: #fff;
   text-align: center;
 }
 
 .site-footer a {
-  color: #9fba4c;
+  color: #9ff3ce;
 }
 
 .quote-divider {
@@ -79,7 +81,7 @@ main .container {
 
 .navbar .dropdown-item:hover,
 .navbar .dropdown-item:focus {
-  background-color: rgba(159, 186, 76, 0.15);
+  background-color: rgba(20, 149, 137, 0.15);
   color: #111827;
 }
 
@@ -163,7 +165,7 @@ main .container {
 
 .requirement-divider {
   border: 0;
-  border-top: 1px solid rgba(159, 186, 76, 0.4);
+  border-top: 1px solid rgba(20, 149, 137, 0.4);
   margin: 1.25rem 0 1rem;
   opacity: 0.8;
 }
@@ -200,7 +202,7 @@ main .container {
 .faq-search-results .faq-result-card {
   display: block;
   text-decoration: none;
-  border: 1px solid rgba(159, 186, 76, 0.35);
+  border: 1px solid rgba(20, 149, 137, 0.35);
   border-radius: 0.75rem;
   padding: 1rem 1.25rem;
   color: inherit;
@@ -238,7 +240,7 @@ main .container {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: rgba(159, 186, 76, 0.15);
+  background: rgba(20, 149, 137, 0.15);
   color: #55610f;
   border-radius: 999px;
   padding: 0.15rem 0.65rem;
